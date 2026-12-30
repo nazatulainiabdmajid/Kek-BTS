@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loyang &amp; Tepung — Kek &amp; Kuih Buatan Tangan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivorySand: '#F7F4EE',
+            forestGreen: '#243B32',
+            forestDeep: '#1A2B24',
+            terracotta: '#C68B59',
+            terracottaDark: '#A97142',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F4EE;
+      color: #243B32;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Animasi ringkas untuk modal & notifikasi */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-ivorySand text-forestGreen antialiased selection:bg-terracotta/20 selection:text-forestGreen">
+
+  <!-- ============================================================
+       HEADER / NAVIGASI ATAS
+       ============================================================ -->
+  <header class="sticky top-0 z-40 bg-forestGreen text-ivorySand border-b border-terracotta/30 shadow-sm">
+    <div class="max-w-3xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <!-- Nama Jenama -->
+      <a href="#utama" class="font-serif text-xl sm:text-2xl tracking-wide text-ivorySand hover:text-terracotta transition-colors">
+        Loyang &amp; Tepung
+      </a>
+
+      <!-- Pautan & Butang Troli -->
+      <nav class="flex items-center gap-3 sm:gap-5">
+        <a href="#menu" class="text-[11px] uppercase tracking-[0.16em] text-ivorySand/85 hover:text-terracotta transition-colors font-medium">
+          Menu
+        </a>
+        <a href="#cara-tempah" class="hidden sm:inline-block text-[11px] uppercase tracking-[0.16em] text-ivorySand/85 hover:text-terracotta transition-colors font-medium">
+          Cara Tempah
+        </a>
+        <button
+          id="openCartBtn"
+          type="button"
+          class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.15em] text-ivorySand border border-terracotta/70 bg-terracotta/15 hover:bg-terracotta hover:text-ivorySand px-3.5 py-2 rounded-sm transition-colors font-semibold"
+          aria-label="Lihat Bakul Tempahan"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span>Bakul</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-ivorySand text-[10px] font-bold">
+            0
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 sm:px-6">
+
+    <!-- ============================================================
+         HERO SECTION (TAJUK DIBESARKAN MENGIKUT PERMINTAAN)
+         ============================================================ -->
+    <section id="utama" class="pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-forestGreen/15">
+      <span class="inline-block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-4">
+        Tempahan Rumah · Sekitar Taman Melati &amp; Seksyen 7
+      </span>
+
+      <!-- Tajuk Utama yang dibesarkan lagi -->
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-[68px] leading-[1.06] tracking-tight text-forestGreen font-semibold">
+        Pastri artisan &amp; kek buatan tangan.
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-forestGreen/80 leading-relaxed max-w-xl">
+        Dihasilkan dalam kelompok kecil menggunakan mentega tulen dan bahan tempatan terpilih untuk jamuan keluarga, majlis hari jadi serta acara istimewa anda.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-3.5 sm:items-center">
+        <!-- Butang Utama WhatsApp -->
+        <button
+          id="heroWhatsappBtn"
+          type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracottaDark text-ivorySand font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] py-4 px-7 rounded-sm border border-terracotta transition-colors shadow-sm"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 01-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.89-9.89 9.89z"/>
+          </svg>
+          Tempah melalui WhatsApp
+        </button>
+
+        <!-- Butang Sekunder: Lihat Menu -->
+        <a
+          href="#menu"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-transparent hover:bg-forestGreen/5 text-forestGreen font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] py-4 px-7 rounded-sm border border-forestGreen/30 transition-colors"
+        >
+          Lihat Senarai Menu
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SENARAI MENU INTERAKTIF (FORMAT KAFE / BISTRO)
+         ============================================================ -->
+    <section id="menu" class="py-10 sm:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-5">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-4xl text-forestGreen">Senarai Menu</h2>
+          <p class="text-xs sm:text-sm text-forestGreen/65 mt-1">Tekan butang <strong>+</strong> untuk memilih item sebelum menghantar tempahan melalui WhatsApp.</p>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.16em] text-forestGreen/60 font-medium">Harga dalam RM</span>
+      </div>
+
+      <!-- Bekas Senarai Menu (Dijana secara dinamik oleh JavaScript) -->
+      <div id="menuList" class="divide-y divide-forestGreen/15 border-t border-b border-forestGreen/20"></div>
+    </section>
+
+    <!-- ============================================================
+         CARA TEMPAHAN (3 LAJUR MENDATAR)
+         ============================================================ -->
+    <section id="cara-tempah" class="py-6 sm:py-8">
+      <h2 class="font-serif text-2xl sm:text-3xl text-forestGreen mb-5">Cara Tempahan</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 border border-forestGreen/20 divide-y sm:divide-y-0 sm:divide-x divide-forestGreen/20 bg-white/50">
+        <div class="p-5 sm:p-6">
+          <span class="font-serif text-xl font-semibold text-terracotta">01</span>
+          <h3 class="mt-2 font-semibold text-sm text-forestGreen">Pilih Menu &amp; Tarikh</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-forestGreen/75 leading-relaxed">
+            Tambah kek atau kuih pilihan ke dalam bakul dan tetapkan tarikh acara anda.
+          </p>
+        </div>
+        <div class="p-5 sm:p-6">
+          <span class="font-serif text-xl font-semibold text-terracotta">02</span>
+          <h3 class="mt-2 font-semibold text-sm text-forestGreen">WhatsApp &amp; Deposit</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-forestGreen/75 leading-relaxed">
+            Hantar ringkasan tempahan melalui WhatsApp dan sahkan slot dengan deposit 50%.
+          </p>
+        </div>
+        <div class="p-5 sm:p-6">
+          <span class="font-serif text-xl font-semibold text-terracotta">03</span>
+          <h3 class="mt-2 font-semibold text-sm text-forestGreen">Serahan / Ambil Sendiri</h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-forestGreen/75 leading-relaxed">
+            Ambil sendiri di lokasi kami atau pilih penghantaran terus ke pintu rumah.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         JALUR INFO KAWASAN PENGHANTARAN
+         ============================================================ -->
+    <section id="penghantaran" class="py-10 sm:py-12">
+      <div class="border-t border-b border-forestGreen/25 py-7 px-4 text-center bg-white/30">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold">Kawasan Penghantaran</p>
+        <p class="mt-2.5 text-sm sm:text-base text-forestGreen/90 leading-relaxed max-w-lg mx-auto">
+          Taman Melati, Seksyen 7, dan kawasan berhampiran dalam lingkungan 5 km.
+        </p>
+        <p class="mt-1.5 text-xs sm:text-sm text-forestGreen/65">
+          Caj penghantaran RM5–RM8 mengikut jarak · Ambil sendiri adalah percuma.
+        </p>
+        <button
+          id="checkDeliveryBtn"
+          type="button"
+          class="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.15em] font-semibold text-forestGreen border-b border-forestGreen/40 hover:border-terracotta hover:text-terracotta pb-0.5 transition-colors"
+        >
+          Tanya Caj Penghantaran Kawasan Anda →
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER ELEGAN
+       ============================================================ -->
+  <footer class="bg-forestGreen text-ivorySand/85 text-center py-9 px-5 mt-4">
+    <p class="font-serif text-xl tracking-wide text-ivorySand">Loyang &amp; Tepung</p>
+    <p class="text-xs sm:text-sm text-ivorySand/70 mt-2">Tempahan dibuka sekurang-kurangnya 3 hari sebelum tarikh serahan.</p>
+    <p class="text-[11px] text-ivorySand/50 mt-4">© 2026 Loyang &amp; Tepung. Hak cipta terpelihara.</p>
+  </footer>
+
+  <!-- ============================================================
+       BAR TERAPUNG BAWAH (MUNCUL BILA ADA ITEM DALAM BAKUL)
+       ============================================================ -->
+  <div id="floatingCartBar" class="hidden fixed bottom-0 inset-x-0 z-40 bg-forestDeep text-ivorySand border-t border-terracotta/40 shadow-2xl px-4 py-3.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.14em] text-terracotta font-semibold">
+          <span id="floatingCount">0</span> Item Dipilih
+        </p>
+        <p class="font-serif text-lg sm:text-xl text-ivorySand leading-tight">
+          Jumlah: <span id="floatingTotal">RM0</span>
+        </p>
+      </div>
+      <button
+        id="floatingOpenCartBtn"
+        type="button"
+        class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-ivorySand font-semibold text-xs uppercase tracking-[0.14em] py-3 px-5 rounded-sm transition-colors shrink-0"
+      >
+        Semak &amp; Tempah
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL BAKUL & BORANG TEMPAHAN WHATSAPP
+       ============================================================ -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-forestDeep/65 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="bg-ivorySand text-forestGreen w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-t-lg sm:rounded-sm border border-forestGreen/20 shadow-2xl animate-slide-up">
+
+      <!-- Tajuk Modal -->
+      <div class="sticky top-0 bg-forestGreen text-ivorySand px-5 py-4 flex items-center justify-between border-b border-terracotta/30">
+        <h3 id="cartModalTitle" class="font-serif text-xl">Ringkasan Tempahan</h3>
+        <button id="closeCartBtn" type="button" class="text-ivorySand/80 hover:text-terracotta p-1" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Kandungan Modal -->
+      <div class="p-5 space-y-5">
+        <!-- Senarai Item dalam Bakul -->
+        <div>
+          <h4 class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold mb-2.5">Item Pilihan</h4>
+          <div id="cartItemsContainer" class="divide-y divide-forestGreen/15 border-t border-b border-forestGreen/15">
+            <!-- Dijana secara dinamik -->
+          </div>
+          <div class="mt-3 flex items-baseline justify-between">
+            <span class="text-sm font-medium text-forestGreen/80">Anggaran Jumlah</span>
+            <span id="modalTotal" class="font-serif text-2xl font-semibold text-forestGreen">RM0</span>
+          </div>
+          <p class="text-[11px] text-forestGreen/60 mt-0.5">*Tidak termasuk caj penghantaran (jika berkenaan).</p>
+        </div>
+
+        <!-- Borang Maklumat Tempahan -->
+        <div class="space-y-3.5 pt-2 border-t border-forestGreen/15">
+          <div>
+            <label for="customerName" class="block text-xs font-semibold text-forestGreen mb-1">Nama Anda</label>
+            <input id="customerName" type="text" placeholder="Contoh: Aina Sofea" class="w-full bg-white border border-forestGreen/25 focus:border-terracotta focus:outline-none rounded-sm px-3.5 py-2.5 text-sm text-forestGreen" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="orderDate" class="block text-xs font-semibold text-forestGreen mb-1">Tarikh Serahan</label>
+              <input id="orderDate" type="date" class="w-full bg-white border border-forestGreen/25 focus:border-terracotta focus:outline-none rounded-sm px-3.5 py-2.5 text-sm text-forestGreen" />
+            </div>
+            <div>
+              <label for="deliveryMethod" class="block text-xs font-semibold text-forestGreen mb-1">Kaedah</label>
+              <select id="deliveryMethod" class="w-full bg-white border border-forestGreen/25 focus:border-terracotta focus:outline-none rounded-sm px-3.5 py-2.5 text-sm text-forestGreen">
+                <option value="Ambil Sendiri (Percuma)">Ambil Sendiri (Percuma)</option>
+                <option value="Penghantaran Sekitar Taman (RM5–RM8)">Penghantaran (RM5–RM8)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="orderNotes" class="block text-xs font-semibold text-forestGreen mb-1">Nota Tambahan (Pilihan)</label>
+            <textarea id="orderNotes" rows="2" placeholder="Contoh: Tulisan di atas kek, masa serahan, dll." class="w-full bg-white border border-forestGreen/25 focus:border-terracotta focus:outline-none rounded-sm px-3.5 py-2 text-sm text-forestGreen"></textarea>
+          </div>
+        </div>
+
+        <!-- Butang Hantar ke WhatsApp -->
+        <button
+          id="submitWhatsappBtn"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracottaDark text-ivorySand font-semibold text-xs sm:text-sm uppercase tracking-[0.14em] py-4 px-5 rounded-sm transition-colors shadow-sm"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 01-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.89-9.89 9.89z"/>
+          </svg>
+          Tempah melalui WhatsApp
+        </button>
+
+        <button id="clearCartBtn" type="button" class="w-full text-[11px] uppercase tracking-[0.15em] text-forestGreen/60 hover:text-red-700 py-1.5 transition-colors">
+          Kosongkan Bakul
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast (pengganti alert) -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-forestDeep text-ivorySand text-xs sm:text-sm px-5 py-2.5 rounded-sm border border-terracotta/50 shadow-lg">
+    Mesej notifikasi
+  </div>
+
+  <!-- ============================================================
+       LOGIK JAVASCRIPT (BAKAL/TROLI & WHATSAPP)
+       ============================================================ -->
+  <script>
+    // Tukar nombor WhatsApp ini kepada nombor sebenar kedai anda (format antarabangsa tanpa '+' atau '-')
+    const WHATSAPP_NUMBER = '60123456789';
+
+    // Data menu kek & kuih
+    const MENU_ITEMS = [
+      {
+        id: 'pandan-gula-melaka',
+        name: 'Kek Pandan Gula Melaka',
+        desc: '8 inci · Krim mentega & sirap gula Melaka',
+        price: 68,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 16h16M6 16v-4a2 2 0 012-2h8a2 2 0 012 2v4M12 10V6m0 0a2 2 0 100-2"/>'
+      },
+      {
+        id: 'kek-keju-bakar',
+        name: 'Kek Keju Bakar',
+        desc: '7 inci · Tekstur lembut berkaramel',
+        price: 65,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14v-5l-7-4-7 4v5z"/>'
+      },
+      {
+        id: 'karipap-pusing',
+        name: 'Karipap Pusing',
+        desc: '12 biji · Pastri rangup inti kentang',
+        price: 18,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 15a8 8 0 0116 0H4z"/>'
+      },
+      {
+        id: 'kuih-talam',
+        name: 'Kuih Talam',
+        desc: '20 keping · Santan lemak & pandan asli',
+        price: 25,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 9h14v8H5V9zm0 4h14"/>'
+      },
+      {
+        id: 'brownies-kedut',
+        name: 'Brownies Kedut',
+        desc: '16 potong · Coklat gelap 70%',
+        price: 38,
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16v8H4V8zm5 0v8m6-8v8"/>'
+      }
+    ];
+
+    // Simpan kuantiti setiap item dalam bakul
+    const cart = {};
+
+    // Rujukan elemen DOM
+    const menuListEl = document.getElementById('menuList');
+    const cartCountBadgeEl = document.getElementById('cartCountBadge');
+    const floatingCartBarEl = document.getElementById('floatingCartBar');
+    const floatingCountEl = document.getElementById('floatingCount');
+    const floatingTotalEl = document.getElementById('floatingTotal');
+    const cartModalEl = document.getElementById('cartModal');
+    const cartItemsContainerEl = document.getElementById('cartItemsContainer');
+    const modalTotalEl = document.getElementById('modalTotal');
+    const toastEl = document.getElementById('toast');
+
+    // Tetapkan tarikh lalai 3 hari dari hari ini pada borang
+    function setDefaultDate() {
+      const dateInput = document.getElementById('orderDate');
+      const d = new Date();
+      d.setDate(d.getDate() + 3);
+      const iso = d.toISOString().split('T')[0];
+      dateInput.min = iso;
+      dateInput.value = iso;
+    }
+
+    // Papar notifikasi ringkas (tanpa alert)
+    let toastTimer;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+      }, 2400);
+    }
+
+    // Kira jumlah item & harga
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      const items = [];
+      for (const item of MENU_ITEMS) {
+        const qty = cart[item.id] || 0;
+        if (qty > 0) {
+          totalQty += qty;
+          totalPrice += qty * item.price;
+          items.push({ ...item, qty });
+        }
+      }
+      return { totalQty, totalPrice, items };
+    }
+
+    // Ubah kuantiti item
+    function updateQty(itemId, delta) {
+      const current = cart[itemId] || 0;
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+      }
+      renderMenu();
+      renderCartUI();
+      if (delta > 0 && current === 0) {
+        const item = MENU_ITEMS.find(i => i.id === itemId);
+        showToast(`${item.name} ditambah ke bakul.`);
+      }
+    }
+
+    // Jana senarai menu utama
+    function renderMenu() {
+      menuListEl.innerHTML = MENU_ITEMS.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="py-5 flex items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+              <div class="w-11 h-11 border border-forestGreen/20 bg-white/40 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-forestGreen" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  ${item.icon}
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-semibold text-sm sm:text-base text-forestGreen leading-snug">${item.name}</h3>
+                <p class="text-xs sm:text-sm text-forestGreen/65 mt-0.5 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-2.5 sm:gap-4 shrink-0">
+              <span class="font-serif text-base sm:text-lg font-semibold text-terracotta">RM${item.price}</span>
+              ${
+                qty === 0
+                  ? `<button
+                      type="button"
+                      onclick="updateQty('${item.id}', 1)"
+                      class="w-9 h-9 inline-flex items-center justify-center border border-forestGreen/30 hover:bg-forestGreen hover:text-ivorySand text-forestGreen rounded-sm transition-colors text-lg font-medium"
+                      aria-label="Tambah ${item.name}"
+                    >+</button>`
+                  : `<div class="inline-flex items-center border border-forestGreen/40 bg-white/70 rounded-sm">
+                      <button
+                        type="button"
+                        onclick="updateQty('${item.id}', -1)"
+                        class="w-8 h-8 inline-flex items-center justify-center hover:bg-forestGreen hover:text-ivorySand transition-colors font-semibold"
+                        aria-label="Kurangkan ${item.name}"
+                      >−</button>
+                      <span class="w-7 text-center text-xs font-bold text-forestGreen">${qty}</span>
+                      <button
+                        type="button"
+                        onclick="updateQty('${item.id}', 1)"
+                        class="w-8 h-8 inline-flex items-center justify-center hover:bg-forestGreen hover:text-ivorySand transition-colors font-semibold"
+                        aria-label="Tambah ${item.name}"
+                      >+</button>
+                    </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Kemas kini lencana bakul, bar terapung & isi modal
+    function renderCartUI() {
+      const { totalQty, totalPrice, items } = getCartSummary();
+
+      cartCountBadgeEl.textContent = totalQty;
+      floatingCountEl.textContent = totalQty;
+      floatingTotalEl.textContent = `RM${totalPrice}`;
+      modalTotalEl.textContent = `RM${totalPrice}`;
+
+      if (totalQty > 0) {
+        floatingCartBarEl.classList.remove('hidden');
+        document.body.classList.add('pb-20');
+      } else {
+        floatingCartBarEl.classList.add('hidden');
+        document.body.classList.remove('pb-20');
+      }
+
+      if (items.length === 0) {
+        cartItemsContainerEl.innerHTML = `
+          <div class="py-6 text-center text-xs sm:text-sm text-forestGreen/60">
+            Bakul anda masih kosong. Pilih kek atau kuih dari senarai menu untuk mula menempah.
+          </div>
+        `;
+      } else {
+        cartItemsContainerEl.innerHTML = items.map(item => `
+          <div class="py-3 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold text-forestGreen">${item.name}</p>
+              <p class="text-xs text-forestGreen/65">RM${item.price} × ${item.qty} = <strong class="text-forestGreen">RM${item.price * item.qty}</strong></p>
+            </div>
+            <div class="inline-flex items-center border border-forestGreen/30 bg-white rounded-sm">
+              <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 flex items-center justify-center text-sm hover:bg-forestGreen hover:text-ivorySand transition-colors">−</button>
+              <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+              <button type="button" onclick="updateQty('${item.id}', 1)" class="w-7 h-7 flex items-center justify-center text-sm hover:bg-forestGreen hover:text-ivorySand transition-colors">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Buka & tutup modal bakul
+    function openCartModal() {
+      renderCartUI();
+      cartModalEl.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartModal() {
+      cartModalEl.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Buka WhatsApp dengan mesej tempahan tersusun
+    function sendWhatsappMessage(customText) {
+      const encoded = encodeURIComponent(customText);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function handleOrderSubmit() {
+      const { items, totalPrice } = getCartSummary();
+      const name = document.getElementById('customerName').value.trim();
+      const date = document.getElementById('orderDate').value;
+      const method = document.getElementById('deliveryMethod').value;
+      const notes = document.getElementById('orderNotes').value.trim();
+
+      if (items.length === 0) {
+        showToast('Sila pilih sekurang-kurangnya satu menu dahulu.');
+        return;
+      }
+
+      const itemLines = items
+        .map(item => `• ${item.name} (${item.qty}x) — RM${item.price * item.qty}`)
+        .join('\n');
+
+      const message = [
+        'Assalamualaikum Loyang & Tepung, saya ingin membuat tempahan:',
+        '',
+        itemLines,
+        '',
+        `Anggaran Jumlah: RM${totalPrice}`,
+        `Nama: ${name || '-'}`,
+        `Tarikh Serahan: ${date || '-'}`,
+        `Kaedah: ${method}`,
+        notes ? `Nota: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      sendWhatsappMessage(message);
+    }
+
+    // Pendengar acara butang
+    document.getElementById('openCartBtn').addEventListener('click', openCartModal);
+    document.getElementById('floatingOpenCartBtn').addEventListener('click', openCartModal);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCartModal);
+    document.getElementById('submitWhatsappBtn').addEventListener('click', handleOrderSubmit);
+
+    // Butang WhatsApp di Hero
+    document.getElementById('heroWhatsappBtn').addEventListener('click', () => {
+      const { totalQty } = getCartSummary();
+      if (totalQty > 0) {
+        openCartModal();
+      } else {
+        sendWhatsappMessage('Assalamualaikum Loyang & Tepung, saya berminat untuk bertanya tentang tempahan kek dan kuih.');
+      }
+    });
+
+    // Butang tanya caj penghantaran
+    document.getElementById('checkDeliveryBtn').addEventListener('click', () => {
+      sendWhatsappMessage('Assalamualaikum Loyang & Tepung, boleh saya tahu caj penghantaran ke kawasan saya?');
+    });
+
+    // Kosongkan bakul
+    document.getElementById('clearCartBtn').addEventListener('click', () => {
+      for (const key in cart) delete cart[key];
+      renderMenu();
+      renderCartUI();
+      showToast('Bakul telah dikosongkan.');
+    });
+
+    // Tutup modal bila tekan di luar kotak
+    cartModalEl.addEventListener('click', (e) => {
+      if (e.target === cartModalEl) closeCartModal();
+    });
+
+    // Mulakan halaman
+    setDefaultDate();
+    renderMenu();
+    renderCartUI();
+  </script>
+</body>
+</html>
